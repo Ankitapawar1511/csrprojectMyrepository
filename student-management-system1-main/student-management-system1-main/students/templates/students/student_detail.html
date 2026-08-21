@@ -1,0 +1,101 @@
+{% extends 'students/base.html' %}
+
+{% block title %}
+Student Details
+{% endblock %}
+
+{% block content %}
+
+<h1>
+    Student Details
+</h1>
+
+
+<div class="card">
+
+    <h2>
+        {{ student.name }}
+    </h2>
+
+    <hr>
+
+    <p>
+        <strong>Registration No:</strong>
+        {{ student.registration_no }}
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        {{ student.email }}
+    </p>
+
+    <p>
+        <strong>Phone:</strong>
+        {{ student.phone }}
+    </p>
+
+    <p>
+        <strong>Date of Birth:</strong>
+        {{ student.dob }}
+    </p>
+
+    <p>
+        <strong>Gender:</strong>
+        {{ student.gender }}
+    </p>
+
+    <p>
+        <strong>Course:</strong>
+        {{ student.course }}
+    </p>
+
+    <p>
+        <strong>Department:</strong>
+        {{ student.department }}
+    </p>
+
+    <p>
+        <strong>Year:</strong>
+        {{ student.year }}
+    </p>
+
+    <p>
+        <strong>Address:</strong>
+        {{ student.address }}
+    </p>
+
+    <p>
+        <strong>Created:</strong>
+        {{ student.created_at }}
+    </p>
+
+
+    <br>
+
+
+    <a
+        href="{% url 'student_edit' student.pk %}"
+        class="btn btn-secondary"
+    >
+        Edit
+    </a>
+
+
+    <a
+        href="{% url 'student_delete' student.pk %}"
+        class="btn btn-danger"
+    >
+        Delete
+    </a>
+
+
+    <a
+        href="{% url 'student_list' %}"
+        class="btn btn-primary"
+    >
+        Back
+    </a>
+
+</div>
+
+{% endblock %}

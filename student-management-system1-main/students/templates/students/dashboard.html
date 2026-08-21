@@ -1,0 +1,177 @@
+{% extends 'students/base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h1>
+    Dashboard
+</h1>
+
+<div class="card-container">
+
+    <div class="card">
+
+        <p>Total Students</p>
+
+        <h2>
+            {{ total_students }}
+        </h2>
+
+    </div>
+
+
+    <div class="card">
+
+        <p>Male Students</p>
+
+        <h2>
+            {{ male_students }}
+        </h2>
+
+    </div>
+
+
+    <div class="card">
+
+        <p>Female Students</p>
+
+        <h2>
+            {{ female_students }}
+        </h2>
+
+    </div>
+
+
+    <div class="card">
+
+        <p>Other Students</p>
+
+        <h2>
+            {{ other_students }}
+        </h2>
+
+    </div>
+
+</div>
+
+
+<h2>
+    Students by Year
+</h2>
+
+<div class="card-container">
+
+    <div class="card">
+
+        <p>First Year</p>
+
+        <h2>
+            {{ first_year }}
+        </h2>
+
+    </div>
+
+
+    <div class="card">
+
+        <p>Second Year</p>
+
+        <h2>
+            {{ second_year }}
+        </h2>
+
+    </div>
+
+
+    <div class="card">
+
+        <p>Third Year</p>
+
+        <h2>
+            {{ third_year }}
+        </h2>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <h2>
+        Recent Students
+    </h2>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>
+                Registration No
+            </th>
+
+            <th>
+                Name
+            </th>
+
+            <th>
+                Course
+            </th>
+
+            <th>
+                Department
+            </th>
+
+        </tr>
+
+        </thead>
+
+
+        <tbody>
+
+        {% for student in recent_students %}
+
+        <tr>
+
+            <td>
+                {{ student.registration_no }}
+            </td>
+
+            <td>
+                {{ student.name }}
+            </td>
+
+            <td>
+                {{ student.course }}
+            </td>
+
+            <td>
+                {{ student.department }}
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="4">
+                No students available.
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

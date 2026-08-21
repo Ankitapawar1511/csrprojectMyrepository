@@ -1,0 +1,347 @@
+{% extends 'students/base.html' %}
+
+{% block title %}
+Students
+{% endblock %}
+
+{% block content %}
+
+<h1>
+    Student List
+</h1>
+
+
+<div class="search-box">
+
+    <form method="GET">
+
+        <div class="filter-row">
+
+            <div>
+
+                <label>
+                    Search
+                </label>
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="Name, registration no or email"
+                    class="form-control"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Department
+                </label>
+
+                <select
+                    name="department"
+                    class="form-control"
+                >
+
+                    <option value="">
+                        All
+                    </option>
+
+                    {% for item in departments %}
+
+                    <option
+                        value="{{ item }}"
+                        {% if department == item %}
+                        selected
+                        {% endif %}
+                    >
+                        {{ item }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Course
+                </label>
+
+                <select
+                    name="course"
+                    class="form-control"
+                >
+
+                    <option value="">
+                        All
+                    </option>
+
+                    {% for item in courses %}
+
+                    <option
+                        value="{{ item }}"
+                        {% if course == item %}
+                        selected
+                        {% endif %}
+                    >
+                        {{ item }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Year
+                </label>
+
+                <select
+                    name="year"
+                    class="form-control"
+                >
+
+                    <option value="">
+                        All
+                    </option>
+
+                    <option
+                        value="1"
+                        {% if year == '1' %}
+                        selected
+                        {% endif %}
+                    >
+                        First
+                    </option>
+
+                    <option
+                        value="2"
+                        {% if year == '2' %}
+                        selected
+                        {% endif %}
+                    >
+                        Second
+                    </option>
+
+                    <option
+                        value="3"
+                        {% if year == '3' %}
+                        selected
+                        {% endif %}
+                    >
+                        Third
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Search
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<div style="margin-bottom: 15px;">
+
+    <a
+        href="{% url 'student_add' %}"
+        class="btn btn-success"
+    >
+        + Add Student
+    </a>
+
+
+    <a
+        href="{% url 'export_students_csv' %}"
+        class="btn btn-secondary"
+    >
+        Export CSV
+    </a>
+
+</div>
+
+
+<div style="overflow-x:auto;">
+
+<table>
+
+    <thead>
+
+    <tr>
+
+        <th>
+            Reg No
+        </th>
+
+        <th>
+            Name
+        </th>
+
+        <th>
+            Email
+        </th>
+
+        <th>
+            Course
+        </th>
+
+        <th>
+            Department
+        </th>
+
+        <th>
+            Year
+        </th>
+
+        <th>
+            Actions
+        </th>
+
+    </tr>
+
+    </thead>
+
+
+    <tbody>
+
+    {% for student in page_obj %}
+
+    <tr>
+
+        <td>
+            {{ student.registration_no }}
+        </td>
+
+        <td>
+            {{ student.name }}
+        </td>
+
+        <td>
+            {{ student.email }}
+        </td>
+
+        <td>
+            {{ student.course }}
+        </td>
+
+        <td>
+            {{ student.department }}
+        </td>
+
+        <td>
+            {{ student.year }}
+        </td>
+
+        <td>
+
+            <a
+                href="{% url 'student_detail' student.pk %}"
+                class="btn btn-primary"
+            >
+                View
+            </a>
+
+            <a
+                href="{% url 'student_edit' student.pk %}"
+                class="btn btn-secondary"
+            >
+                Edit
+            </a>
+
+            <a
+                href="{% url 'student_delete' student.pk %}"
+                class="btn btn-danger"
+            >
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+
+        <td colspan="7">
+            No students found.
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+
+<!-- PAGINATION -->
+
+<div style="
+    margin-top: 25px;
+    text-align: center;
+">
+
+    {% if page_obj.has_previous %}
+
+        <a
+            class="btn btn-secondary"
+            href="?search={{ search }}&department={{ department }}&course={{ course }}&year={{ year }}&page={{ page_obj.previous_page_number }}"
+        >
+            Previous
+        </a>
+
+    {% endif %}
+
+
+    <span>
+
+        Page
+        {{ page_obj.number }}
+        of
+        {{ page_obj.paginator.num_pages }}
+
+    </span>
+
+
+    {% if page_obj.has_next %}
+
+        <a
+            class="btn btn-secondary"
+            href="?search={{ search }}&department={{ department }}&course={{ course }}&year={{ year }}&page={{ page_obj.next_page_number }}"
+        >
+            Next
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
